@@ -1,0 +1,54 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🍳 家庭点餐系统</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍳</text></svg>">
+</head>
+<body>
+  <header class="top-header" id="header" style="display:none">
+    <div class="logo"><span>🍳</span> 家庭点餐系统</div>
+    <nav class="nav-links" id="navLinks"></nav>
+    <div class="user-info" id="userInfo">
+      <span id="userName"></span>
+      <button class="logout-btn" onclick="app.logout()">退出登录</button>
+    </div>
+  </header>
+  <div class="main-container" id="mainContainer"></div>
+
+  <!-- 购物车侧边栏 -->
+  <div class="cart-overlay" id="cartOverlay" onclick="app.toggleCart()"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>🛒 购物车</h3>
+      <button class="cart-close" onclick="app.toggleCart()">×</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <span class="cart-total" id="cartTotal">合计: ¥0</span>
+      <button class="btn btn-primary btn-sm" onclick="app.checkout()">下单</button>
+    </div>
+  </div>
+  <button class="cart-fab" id="cartFab" onclick="app.toggleCart()" style="display:none">
+    🛒 <span class="badge" id="cartBadge">0</span>
+  </button>
+
+  <!-- AI 聊天 -->
+  <button class="chat-toggle" id="chatToggle" onclick="app.toggleChat()" style="display:none">🤖</button>
+  <div class="chat-panel" id="chatPanel">
+    <div class="chat-header">
+      <span>🤖 AI 点餐助手</span>
+      <button style="background:none;border:none;cursor:pointer;font-size:18px" onclick="app.toggleChat()">×</button>
+    </div>
+    <div class="chat-msgs" id="chatMsgs"></div>
+    <div class="chat-input-area">
+      <input id="chatInput" placeholder="试试说：我想吃红烧肉..." onkeypress="if(event.key==='Enter')app.sendChat()">
+      <button onclick="app.sendChat()">➤</button>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
